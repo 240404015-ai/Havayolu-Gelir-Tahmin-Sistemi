@@ -1,0 +1,14 @@
+
+services:
+  app:
+    build: .
+    container_name: airline-app
+    ports:
+      - "8510:8501"
+    environment:
+      DB_HOST: host.docker.internal
+      DB_PORT: 5433
+      DB_NAME: ucak_motoru
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD}
+    restart: unless-stopped
